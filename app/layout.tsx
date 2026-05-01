@@ -8,7 +8,6 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   axes: ["opsz"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
