@@ -145,7 +145,7 @@ Restrained. Fade-up on scroll for content blocks (Framer Motion, 250ms ease-out)
 
 ### Global elements
 
-- **Header:** Name (left, monospace), nav (right). Sticky, fade opacity on scroll.
+- **Header:** Name (left, monospace), nav (right) on desktop (≥768px). Sticky with `backdrop-blur` on scroll. On mobile, nav collapses to a hamburger that opens a `Sheet` (shadcn) drawer with the same items as a vertical list.
 - **Footer:** Monospace system-text — last build date, commit short SHA, email, LinkedIn, PGP fingerprint, copyright.
 - **404:** Editorial — single oxblood headline ("This page is not in the index."), back-home link.
 
@@ -169,7 +169,7 @@ Restrained. Fade-up on scroll for content blocks (Framer Motion, 250ms ease-out)
 - `CertGrid` — 4-col desktop, 2-col mobile
 
 ### MDX components (registered globally)
-- `Findings` — numbered severity list (low/med/high/crit; severity shown via sand opacity)
+- `Findings` — numbered severity list. Each finding has `severity: low | medium | high | critical`. Severity is rendered as a left-edge bar in `sand` at 4 stepped opacities (25% / 50% / 75% / 100%); critical also gets an oxblood label. No traffic-light colors — stays within the two-hue palette.
 - `Callout` — info/warning/note variants, monochrome via icons + borders
 - `CodeBlock` — Shiki syntax highlighting, copy button, optional filename
 - `Terminal` — styled command-line block with prompt prefix
@@ -291,7 +291,7 @@ package.json
 
 ## Deployment & ops
 
-- **Hosting:** Vercel Hobby. GitHub integration. Auto previews on PR; production on push to `main`.
+- **Hosting:** Vercel Hobby. GitHub integration. Auto previews on PR; production on push to `main`. Initial repo already initialized with `main` branch and the spec committed.
 - **Domain:** TBD (candidates: `zawiya.dev`, `zawiya.security`, `zawiya.io`). Vercel handles HTTPS.
 - **Environment variables:**
   - `RESEND_API_KEY`
