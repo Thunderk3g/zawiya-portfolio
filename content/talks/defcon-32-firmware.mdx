@@ -1,0 +1,17 @@
+---
+title: "Forty thousand front doors: signature scope bugs in industrial gateways"
+conference: "DEF CON 32"
+date: "2024-08-10"
+location: "Las Vegas, NV"
+video: "https://www.youtube.com/watch?v=placeholder-defcon-32"
+slides: "https://example.com/slides/defcon-32-firmware.pdf"
+summary: "How a single overlooked field in a firmware update manifest produced a persistent, signed-by-the-vendor backdoor across forty thousand commercial buildings — and what the remediation cycle looked like from both sides."
+---
+
+The talk follows the firmware engagement from initial hardware teardown through the moment we realised the manifest signature did not actually cover the bytes we cared about. Half the talk is the bug; the other half is the conversation with the vendor's firmware team, edited for length and with their explicit permission to share the timeline.
+
+The argument I make in the second half is that the bug class is uninteresting in isolation but instructive as a category: signature-scope bugs are increasingly the dominant supply chain risk in embedded systems, because everybody now signs their updates and the question has shifted from "is it signed" to "what exactly does the signature attest to."
+
+I cover three concrete patterns for getting signature scope wrong: signing manifests instead of payloads, signing payloads but not auxiliary data structures, and signing the right bytes with the wrong key hierarchy. Each gets a real example, two from this engagement and one from a public CVE.
+
+The talk closes with a one-slide checklist that anyone doing firmware reviews can run through in a half-hour. Not a panacea; a reasonable starting point.

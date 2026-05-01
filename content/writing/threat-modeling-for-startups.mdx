@@ -1,0 +1,26 @@
+---
+title: "Threat modeling for startups that are too small to have a security team"
+date: "2025-09-14"
+summary: "STRIDE is a fine framework, and the wrong place to start. Five questions you can answer in an afternoon that buy more risk reduction than a 60-page model nobody updates."
+tags:
+  - "threat-modeling"
+  - "startups"
+---
+
+Threat modeling, as taught in most courses, is a hostile thing to ask a fifteen-person company to do. STRIDE assumes you have time. PASTA assumes you have an asset inventory. Most of the documents I have seen produced by small teams in good faith have been carefully formatted, internally inconsistent, and out of date by the next sprint.
+
+The pattern that has actually worked, across maybe forty engagements with companies under fifty engineers, is much smaller. It fits on an index card. I run it as a one-hour conversation, not a deliverable, and I revisit it every quarter.
+
+<Callout type="note">
+The five questions, in order: who is your adversary, what do they want, what would it cost them to get it today, what would it cost you if they did, and what is the cheapest control that changes one of those numbers?
+</Callout>
+
+The first question is harder than it looks. Most founders, asked to name their adversary, will name a category — "ransomware" or "nation-states" — that has no specific motive and is therefore impossible to reason about. The point of the question is to force a specific noun: a competitor, a former employee, a customer's customer. If you cannot name a specific adversary you do not yet have a threat model. You have a anxiety inventory.
+
+The second question — what they want — usually surfaces an answer the team has not said out loud. Sometimes it is data. Sometimes it is downtime. Sometimes, uncomfortably, it is reputational damage to a specific founder. The shape of the answer determines which of the other three questions matters most.
+
+The third and fourth questions are where engineers want to spend all their time, and where they get the least value. Cost-to-attacker estimates are usually wrong by an order of magnitude in either direction. Cost-to-business estimates are usually anchored on the worst public breach the team can remember. Spend twenty minutes here and move on.
+
+The fifth question is the only one that matters for the next sprint. It is the only one that produces a ticket. Most of the time the cheapest control is not technical: it is "we stop emailing customer lists to ourselves," or "we move this admin endpoint behind SSO," or "we delete this S3 bucket that nobody has touched in a year." Those are the wins.
+
+The model gets out of date the moment you finish writing it. That is fine. It is meant to be redrawn, not maintained.

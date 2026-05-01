@@ -1,0 +1,34 @@
+---
+title: "Red team engagement against a Series C SaaS"
+client: "Anonymized — observability platform"
+sector: "SaaS"
+type: "pentest"
+year: 2025
+summary: "Six-week assumed-breach red team simulating a sophisticated adversary already inside the build pipeline, validating detection and response under realistic noise."
+tools:
+  - "Sliver"
+  - "Mythic"
+  - "Sysmon"
+  - "Wazuh"
+  - "Falco"
+heroImage: ""
+featured: true
+---
+
+The brief was to behave like an adversary who had already compromised a build agent — not because that scenario was abstractly worrying, but because their detection program had been built mostly against external-facing assumptions and the SOC director wanted to know how they fared against an attacker who was already past the perimeter.
+
+<Callout type="note">
+Assumed breach is the engagement model that produces the least theatre and the most honest data. We start with a foothold the customer would otherwise spend three weeks helping us achieve.
+</Callout>
+
+We started from a containerised build agent in their CI cluster with a service account scoped to the platform's dev environment. Over week one, we lived off the land — querying the cluster's metadata service, walking IAM, mapping out the trust paths from build identity to staging to production. The interesting boundary was a single CI workflow that, under specific tag conditions, was allowed to assume a role with read access to the production secrets store. It was meant to be a one-way audit log writer; it was, in fact, a read-write IAM principal because of an over-broad managed policy.
+
+By week three we had achieved staging-equivalent privilege and were operating with a live IR team aware of the engagement's general shape but not its tactics. The SOC caught two of our four major actions inside thirty minutes; one was caught at six hours because of a cleverly noisy decoy; the fourth — credential exfil through a benign-looking telemetry endpoint — was not caught at all and was the engagement's headline finding.
+
+<Findings>
+  - severity: critical — Production read paths were reachable from CI under conditions that did not require human approval; full secrets-store read achieved without an alert.
+  - severity: high — Telemetry exfiltration channel was on an allowlist with no rate limiting or content inspection; gigabytes plausible.
+  - severity: medium — IR runbook called the wrong on-call rotation outside business hours, costing twenty-six minutes on Test 3.
+</Findings>
+
+The most useful artifact was not the report. It was the eight-hour replay of every adversary action with corresponding telemetry, sat next to the SOC team in person. That is where the real learning happened.

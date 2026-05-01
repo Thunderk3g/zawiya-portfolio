@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "name": "OSCP",
+      "issuer": "Offensive Security",
+      "year": 2018,
+      "link": "https://www.offsec.com/courses/pen-200/"
+    },
+    {
+      "name": "CISSP",
+      "issuer": "ISC2",
+      "year": 2021,
+      "link": "https://www.isc2.org/certifications/cissp"
+    },
+    {
+      "name": "OSWE",
+      "issuer": "Offensive Security",
+      "year": 2022,
+      "link": "https://www.offsec.com/courses/web-300/"
+    },
+    {
+      "name": "GREM",
+      "issuer": "GIAC",
+      "year": 2023,
+      "link": "https://www.giac.org/certifications/reverse-engineering-malware-grem/"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+---
+title: "Zero Trust audit for a tier-one bank"
+client: "Anonymized — global retail bank"
+sector: "finance"
+type: "audit"
+year: 2025
+summary: "Architecture review of a Zero Trust rollout across 14,000 endpoints, surfacing identity drift and policy gaps before regulator review."
+tools:
+  - "BloodHound"
+  - "Azure AD"
+  - "Okta"
+  - "Tetragon"
+featured: false
+---
+
+The bank had spent eighteen months migrating from a flat VPN topology to an identity-first Zero Trust posture, and the steering committee wanted an independent read before their next regulator visit. I was hired for a four-week architecture review covering identity, device posture, segmentation, and the seam between the legacy mainframe estate and the new SASE provider.
+
+<Callout type="warning">
+The hardest problems were not in the new architecture. They were in the half-decommissioned VPN concentrators that nobody wanted to claim.
+</Callout>
+
+The review focused on three layers: identity (Okta as IdP, conditional access in Entra), device posture (CrowdStrike + Intune), and lateral movement controls (Tetragon eBPF policies on Linux fleets, microsegmentation on the Windows estate). I traced six representative user journeys end to end — a contractor on a personal laptop, a privileged operator on a hardened workstation, a service principal calling the mainframe — and graphed every authentication, authorisation, and policy decision.
+
+<Findings>
+  - severity: high — Conditional access policies excluded a legacy "break glass" group that had ceased to be break-glass two years earlier; 41 standing accounts inherited the exclusion.
+  - severity: medium — Device posture signals were enforced for SaaS but advisory for the on-prem AD-joined fleet, leaving a meaningful slice of laterally-reachable endpoints.
+  - severity: low — JIT elevation logs were retained for 30 days; SOC playbooks assumed 90.
+</Findings>
+
+The deliverable was a remediation plan ordered by blast-radius, not severity, with an explicit "do nothing yet" column for findings whose fixes carried more risk than the gap itself. The bank closed eight of the eleven items inside the audit window.

@@ -1,0 +1,23 @@
+---
+title: "Why I stopped using VPNs for client work"
+date: "2025-02-19"
+summary: "A defense of identity-aware proxies and tailnets, written from the perspective of someone who has had to debug a corporate VPN at 3am once too often. With caveats."
+tags:
+  - "zero-trust"
+  - "vpn"
+  - "operations"
+---
+
+For most of the last decade I lived inside a VPN. Multiple VPNs, in fact: my own for personal traffic, a client's per engagement, sometimes a nested arrangement when an engagement crossed a contractor boundary. I have spent more hours than I will ever recover debugging split-tunnel routing tables, MTU mismatches, and the specific failure mode where one VPN's DNS settings silently win on a Mac and you spend forty minutes wondering why a hostname resolves differently in your terminal than in your browser.
+
+I stopped, gradually, over the course of about two years. The replacement is not new — identity-aware proxies, mesh tailnets, and short-lived workload identities — but the experiential difference of operating without a perimeter VPN is, in retrospect, much larger than the technical difference suggests.
+
+<Callout type="warning">
+This essay is not "VPNs are bad." VPNs are fine. They are the wrong default for a particular kind of work and I will try to be specific about which kind.
+</Callout>
+
+The VPN's selling point is that it draws a line. Inside the line, you are trusted; outside, you are not. This is appealing because it matches how human institutions feel — you are either an employee or a guest — and it is computationally cheap to enforce. The cost is that the line ends up doing more semantic work than it can bear. People inside the line are trusted because of how they got there, not because of who they are or what device they are on. The line is binary; the trust we want to express is not.
+
+Identity-aware proxies replace the line with a per-request decision. Each request carries a verifiable identity (a user, a device, a service principal), each is evaluated against a policy that can consider all three, and the answer is computed at the edge of the resource being protected. This is more expensive in machinery and conceptually heavier; the upside is that the policy can express things the VPN topology cannot.
+
+The honest caveat is that a tailnet is a VPN by another name, and many "Zero Trust" deployments are perimeters wearing a cleverer hat. The thing that distinguishes the new model is not the absence of tunnels; it is the move of the trust decision from the network layer to the request layer. I now run client engagements over a tailnet for the convenience and over a per-resource proxy for the security posture, and I do not maintain a corporate VPN at all. The 3am debugging sessions have not entirely ended. They have moved to better questions.

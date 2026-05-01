@@ -1,0 +1,16 @@
+---
+title: "The build pipeline is the new perimeter"
+conference: "Black Hat Europe 2024"
+date: "2024-12-11"
+location: "London, UK"
+video: "https://www.youtube.com/watch?v=placeholder-bh-eu-24"
+summary: "A field report from six red team engagements where the foothold came through CI, not through the application — and a defensive playbook for treating build identity as a privileged identity."
+---
+
+This talk is the operational sibling to a longer write-up I have been working on. It distils six recent engagements into one composite narrative — every detail factual, the company-shaped specifics genericised — and walks through the path from a compromised build agent to production-equivalent privilege, in a stack that the audience will recognise.
+
+The thesis is straightforward and, I think, increasingly accepted: the build pipeline now confers more authority, more often, with less scrutiny, than any other identity surface in a modern engineering org. We treat human identities with conditional access, MFA, and aggressive review of standing privilege. We treat workload identities with the same kind of care, increasingly. We treat build identities as plumbing.
+
+I cover four control families that are doing the work in the deployments where attackers do not get past the build agent: short-lived OIDC tokens between CI and cloud, repository-scoped policies on the cloud side, separated CI runners for trusted versus untrusted code, and human approval gates on production-touching workflows. I argue that the third — separation by trust level — is the one that gets undervalued and is the cheapest to actually deploy.
+
+The talk does not have a doom slide. It has a checklist. The checklist fits on one page and I will be cross with anyone who turns it into a maturity model.
