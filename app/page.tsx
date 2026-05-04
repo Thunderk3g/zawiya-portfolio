@@ -9,6 +9,8 @@ import { Dek } from "@/components/editorial/Dek";
 import { WorkCard } from "@/components/cards/WorkCard";
 import { WritingCard } from "@/components/cards/WritingCard";
 import { TalkCard } from "@/components/cards/TalkCard";
+import { JsonLd } from "@/components/JsonLd";
+import { personSchema, websiteSchema } from "@/lib/structured-data";
 
 export default function HomePage() {
   const featuredWork = work.filter((w) => w.featured);
@@ -24,6 +26,8 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={personSchema()} />
+      <JsonLd data={websiteSchema()} />
       <Container variant="default" as="section" className="pt-20 pb-24 md:pt-32 md:pb-32">
         <div className="max-w-3xl">
           <Eyebrow>Cybersecurity · Practitioner · Researcher</Eyebrow>
