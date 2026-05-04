@@ -10,6 +10,8 @@ import { Eyebrow } from "@/components/editorial/Eyebrow";
 import { DisplayHeading } from "@/components/editorial/DisplayHeading";
 import { Dek } from "@/components/editorial/Dek";
 import { getMDXComponents } from "@/lib/mdx-components";
+import { JsonLd } from "@/components/JsonLd";
+import { articleSchema } from "@/lib/structured-data";
 
 type WorkPost = (typeof work)[number];
 
@@ -57,6 +59,14 @@ export default async function WorkSlugPage({
 
   return (
     <main>
+      <JsonLd
+        data={articleSchema({
+          title: post.title,
+          summary: post.summary,
+          slug: post.slug,
+          year: post.year,
+        })}
+      />
       <Container variant="reading" as="article" className="py-12 md:py-20">
         <header>
           <Eyebrow>
