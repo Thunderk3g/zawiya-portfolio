@@ -10,6 +10,8 @@ import { Eyebrow } from "@/components/editorial/Eyebrow";
 import { DisplayHeading } from "@/components/editorial/DisplayHeading";
 import { Dek } from "@/components/editorial/Dek";
 import { getMDXComponents } from "@/lib/mdx-components";
+import { JsonLd } from "@/components/JsonLd";
+import { blogPostingSchema } from "@/lib/structured-data";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
@@ -64,6 +66,15 @@ export default async function WritingPostPage({
 
   return (
     <Container variant="reading" as="article" className="py-12 md:py-20">
+      <JsonLd
+        data={blogPostingSchema({
+          title: post.title,
+          summary: post.summary,
+          slug: post.slug,
+          date: post.date,
+          tags: post.tags,
+        })}
+      />
       <header className="flex flex-col gap-6">
         <Eyebrow>
           <time dateTime={new Date(post.date).toISOString()}>
